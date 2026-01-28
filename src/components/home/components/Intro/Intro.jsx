@@ -6,13 +6,13 @@ import { Header } from "../../../widgets/Header";
 import styles from "./Intro.module.less";
 
 export const Intro = () => {
-  const firstImageRef = useRef<HTMLImageElement>(null);
-  const secondImageRef = useRef<HTMLImageElement>(null);
+  const firstImageRef = useRef(null);
+  const secondImageRef = useRef(null);
 
   useEffect(() => {
     if (!firstImageRef.current || !secondImageRef.current) return;
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    const tl = gsap.timeline({ defauljs: { ease: "power3.out" } });
 
     tl.fromTo(
       firstImageRef.current,

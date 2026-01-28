@@ -24,8 +24,4 @@ export const deliveryPrices = {
       3: null,
     },
   },
-} as const;
-
-export type Profession = keyof typeof deliveryPrices;
-export type ProductType = keyof (typeof deliveryPrices)[Profession];
-export type WeightType = 1 | 2 | 3;
+};

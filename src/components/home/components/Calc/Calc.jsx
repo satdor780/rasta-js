@@ -2,35 +2,32 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { Button } from "../../../shared";
-import { Select, Range, type SelectOption } from "../../../shared/ui";
+import { Select, Range } from "../../../shared/ui";
 import styles from "./Calc.module.less";
 
 import {
   deliveryPrices,
-  type ProductType,
-  type Profession,
-  type WeightType,
 } from "../../../../config";
 
 export const Calc = () => {
   const [city, setCity] = useState("");
-  const [weight, setWeight] = useState<WeightType>(1);
-  const [profession, setProfession] = useState<Profession>("courier");
-  const [type, setType] = useState<ProductType>("resin");
+  const [weight, setWeight] = useState(1);
+  const [profession, setProfession] = useState("courier");
+  const [type, setType] = useState("resin");
 
   const [clads, setClads] = useState(34);
   const [days, setDays] = useState(18);
 
-  const incomeRef = useRef<HTMLHeadingElement | null>(null);
-  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const incomeRef = useRef(null);
+  const tweenRef = useRef(null);
 
   const prices = deliveryPrices[profession][type];
 
-  const weights = Object.entries(prices)
+  const weighjs = Object.entries(prices)
     .filter(([, price]) => price)
-    .map(([w]) => Number(w)) as WeightType[];
+    .map(([w]) => Number(w));
 
-  const weightOptions: SelectOption<WeightType>[] = weights.map((w) => ({
+  const weightOptions = weighjs.map((w) => ({
     value: w,
     label: `${w} гр`,
   }));
@@ -42,7 +39,7 @@ export const Calc = () => {
     return clads * price * days;
   };
 
-  const animateIncome = (to: number) => {
+  const animateIncome = (to) => {
     if (!incomeRef.current) return;
 
     tweenRef.current?.kill();
@@ -120,7 +117,7 @@ export const Calc = () => {
               onChange={setCity}
             />
 
-            <Select<WeightType>
+            <Select
               placeholder="Вес товара"
               options={weightOptions}
               value={weight}
@@ -161,11 +158,6 @@ export const Calc = () => {
           </h3>
         </div>
 
-        {/* <img
-          className={styles.calc__image}
-          src="/images/calc-image.png"
-          alt="Calculator"
-        /> */}
         <picture>
           <source srcSet="/images/calc-media.png" media="(max-width: 992px)" />
           <img

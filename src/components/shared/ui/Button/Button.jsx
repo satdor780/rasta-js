@@ -2,12 +2,6 @@ import React, { useRef } from "react";
 import { gsap } from "gsap";
 import styles from "./Button.module.less";
 
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "default" | "outline";
-  small?: boolean;
-  text?: string;
-};
-
 export const Button = ({
   children,
   variant = "default",
@@ -17,10 +11,10 @@ export const Button = ({
   disabled,
   text,
   ...buttonProps
-}: ButtonProps) => {
-  const buttonRef = useRef<HTMLButtonElement>(null);
+}) => {
+  const buttonRef = useRef(null);
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClick = (e) => {
     if (!buttonRef.current || disabled) return;
 
     gsap.fromTo(

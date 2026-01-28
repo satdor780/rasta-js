@@ -1,7 +1,7 @@
 import { Footer } from "../widgets";
 import styles from "./Layout.module.less";
 
-export const Layout = ({ children }: { children: React.ReactNode }) => {
+export const Layout = ({ children }) => {
   return (
     <div className={styles.layout}>
       {children}

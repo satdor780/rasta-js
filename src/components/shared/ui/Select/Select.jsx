@@ -3,26 +3,14 @@ import styles from "./Select.module.less";
 import { gsap } from "gsap";
 import ArrowBase from "@/assets/icons/arrow-base.svg?react";
 
-export type SelectOption<T extends string | number> = {
-  value: T;
-  label: string;
-};
-
-type SelectProps<T extends string | number> = {
-  value?: T;
-  placeholder?: string;
-  options: SelectOption<T>[];
-  onChange: (value: T) => void;
-};
-
-export function Select<T extends string | number>({
+export function Select({
   value,
   placeholder = "Выберите",
   options,
   onChange,
-}: SelectProps<T>) {
+}) {
   const [open, setOpen] = useState(false);
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef(null);
 
   const selected = options.find((o) => o.value === value);
 

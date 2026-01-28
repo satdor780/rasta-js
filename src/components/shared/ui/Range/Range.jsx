@@ -2,15 +2,6 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import styles from "./Range.module.less";
 
-type RangeProps = {
-  label: string;
-  value: number;
-  min?: number;
-  max?: number;
-  step?: number;
-  onChange: (value: number) => void;
-};
-
 export const Range = ({
   label,
   value,
@@ -18,10 +9,10 @@ export const Range = ({
   max = 100,
   step = 1,
   onChange,
-}: RangeProps) => {
+}) => {
   const percent = ((value - min) / (max - min)) * 100;
 
-  const activeRef = useRef<HTMLDivElement | null>(null);
+  const activeRef = useRef(null);
 
   useEffect(() => {
     if (!activeRef.current) return;

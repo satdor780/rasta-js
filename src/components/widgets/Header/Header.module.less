@@ -1,0 +1,119 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.75rem;
+  position: absolute;
+  margin: 0 auto;
+  width: calc(100% - 7.5rem);
+
+  .navList {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    @media (max-width: (@screen-sm - 1px)) {
+      gap: 0;
+    }
+  }
+
+  .logo {
+    height: 3rem;
+    width: 3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    img {
+      width: 2.625rem;
+      height: 2.625rem;
+    }
+  }
+
+  .navItemDesktop {
+    padding: 0 0.75rem;
+
+    @media (max-width: @screen-sm) {
+      display: none;
+    }
+  }
+
+  .desktopActions {
+    @media (max-width: @screen-sm) {
+      display: none;
+    }
+  }
+
+  .burgerMenuButton {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1.5rem;
+    height: 0.875rem;
+    cursor: pointer;
+    z-index: 1001;
+
+    @media (max-width: @screen-sm) {
+      display: flex;
+    }
+  }
+
+  .burgerLine {
+    width: 100%;
+    height: 1.5px;
+    background-color: white;
+    transition:
+      transform 0.3s ease-in-out,
+      opacity 0.3s ease-in-out;
+  }
+
+  .burgerMenuButton.open {
+    .burgerLine:first-child {
+      transform: translateY(5.5px) rotate(45deg);
+    }
+    .burgerLine:last-child {
+      transform: translateY(-5.5px) rotate(-45deg);
+    }
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .menuContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    a {
+      font-size: 1.5rem;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: @screen-lg) {
+    width: calc(100% - 60px);
+  }
+
+  @media (max-width: @screen-sm) {
+    width: calc(100% - 20px);
+  }
+}

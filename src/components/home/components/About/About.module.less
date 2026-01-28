@@ -1,0 +1,112 @@
+.about {
+  height: 420px;
+  height: 26.25rem; // 420px
+  gap: 1.5625rem; // 25px
+  overflow: hidden;
+  @media (max-width: @screen-md) {
+    flex-direction: column;
+    overflow: auto;
+    height: 100%;
+  }
+  @media (max-width: @screen-sm) {
+    gap: 12px;
+  }
+}
+
+.about__content {
+  flex: 2;
+  padding: 2.5rem 3rem;
+  height: 100%;
+  background-image: url("/images/about-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  // margin-right: 1.5625rem;
+  border-radius: 1.25rem;
+  background-color: #0e1116;
+  // @media (max-width: @screen-md) {
+  //   order: -1;
+  // }
+  @media (max-width: @screen-sm) {
+    padding: 24px 33px 18px 18px;
+  }
+}
+
+.about__content_default {
+  display: block;
+  @media (max-width: @screen-sm) {
+    display: none;
+  }
+}
+
+.about__content_sm {
+  display: none;
+  @media (max-width: @screen-sm) {
+    display: block;
+  }
+}
+
+.about__content_info {
+  max-width: 35.6rem;
+}
+
+.about__heading {
+  margin-bottom: 0.94rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  @media (max-width: @screen-sm) {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 10px;
+    // max-width: 90%;
+  }
+}
+
+.about__paragraph {
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.1875rem;
+
+  &:last-of-type {
+    margin-bottom: 2rem;
+  }
+  @media (max-width: @screen-sm) {
+    font-size: 12px;
+    max-width: 90%;
+    &:last-of-type {
+      margin-bottom: 20px;
+    }
+  }
+}
+
+.about__buttons {
+  gap: 0.75rem;
+  display: flex;
+  @media (max-width: @screen-sm) {
+    display: block !important;
+    button:first-child {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.about__image {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  @media (max-width: @screen-md) {
+    order: -1;
+  }
+}
+
+.about__imageElement {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  @media (max-width: @screen-md) {
+    max-height: 294px;
+  }
+}

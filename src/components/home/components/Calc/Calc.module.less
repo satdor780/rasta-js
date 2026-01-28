@@ -1,0 +1,117 @@
+.calc {
+  background-color: #0e1116;
+  border-radius: 2.5rem;
+  border: 1px solid #484b4e;
+  padding: 2.3125rem;
+  display: flex;
+  position: relative;
+  height: 37.72rem;
+  overflow: hidden;
+  margin-top: 2.56rem;
+
+  @media (max-width: @screen-sm) {
+    border-radius: 23px;
+  }
+  @media (max-width: @screen-lg) {
+    display: grid;
+    grid-template-rows: 59fr 41fr;
+    height: auto;
+  }
+  @media (max-width: @screen-sm) {
+    margin-top: 0;
+    padding: 18px;
+    grid-template-rows: auto 299px;
+  }
+
+  .calc__content {
+    width: 51.2%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.875rem;
+    h2 {
+      max-width: 576px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    @media (max-width: @screen-lg) {
+      width: 100%;
+      flex: 0 0 59%;
+      h2 {
+        font-size: 20px;
+        max-width: 288px;
+      }
+    }
+    @media (max-width: @screen-sm) {
+      gap: 20px;
+      & > button {
+        margin-top: 16px;
+      }
+    }
+  }
+  .calc__result {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    padding: 2.3125rem;
+
+    .calc__result_content {
+      z-index: 2;
+      padding-right: 10.8%;
+      min-width: 25rem;
+      @media (max-width: @screen-sm) {
+        min-width: auto;
+      }
+    }
+    span {
+      color: #8f8f8f;
+      padding-bottom: 0.75rem;
+      @media (max-width: @screen-lg) {
+        font-size: 14px !important;
+        line-height: 14px;
+        height: 22px;
+        padding-bottom: 8px;
+      }
+    }
+
+    @media (max-width: @screen-lg) {
+      position: static;
+      width: 100%;
+      flex: 0 0 41%;
+      height: auto;
+    }
+    @media (max-width: @screen-sm) {
+      h3 {
+        font-size: 32px;
+        line-height: 42px;
+      }
+      padding: 39px 0 0 0;
+      justify-content: start;
+    }
+  }
+  .calc__result_value {
+    font-size: 3rem;
+    color: #fff;
+    font-family: @font-heading;
+  }
+  .calc__image {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: auto;
+    max-height: 37.72rem;
+    @media (max-width: @screen-lg) {
+      height: 60%;
+      max-height: auto;
+    }
+    @media (max-width: @screen-sm) {
+      height: 100%;
+      max-height: 314px;
+    }
+  }
+}

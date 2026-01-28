@@ -1,0 +1,114 @@
+.footer {
+  height: 18.3rem;
+  background-image: url("/images/footer.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0 -60px;
+  padding: 0 60px;
+
+  @media (max-width: @screen-lg) {
+    margin: 0 -30px; // 60px
+    padding: 0 30px;
+  }
+  @media (max-width: @screen-sm) {
+    margin: 0 -10px; // 60px
+    padding: 0 10px;
+    height: 270px;
+  }
+}
+
+.footer__content {
+  background-color: #0e1116;
+  border-radius: 1.25rem;
+  padding: 2.5rem;
+  max-width: fit-content;
+  @media (max-width: @screen-sm) {
+    padding: 12px 14px;
+  }
+}
+
+.footer__heading {
+  padding-bottom: 1.25rem;
+  line-height: 2.4375rem;
+  @media (max-width: @screen-sm) {
+    font-size: 24px;
+    line-height: 1;
+    padding-bottom: 8px;
+  }
+}
+
+.footer__separator:before {
+  content: "";
+  display: block;
+  height: 3.1875rem;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  @media (max-width: @screen-sm) {
+    width: 100%;
+    max-width: 203px;
+    margin: 0 auto;
+    height: 1px;
+  }
+}
+
+.footer__separator {
+  margin: 0 12px;
+  @media (max-width: @screen-sm) {
+    flex: 100%;
+  }
+}
+
+.footer__buttons {
+  gap: 1rem;
+  background-color: #1a1d22;
+  padding: 0.75rem;
+  border-radius: 1.75rem;
+}
+
+.footer__buttonWithIcon {
+  button {
+    gap: 1rem;
+    align-items: center;
+    @media (max-width: @screen-sm) {
+      svg {
+        width: 11px !important;
+        height: 11px !important;
+      }
+    }
+  }
+}
+
+.footer__arrow {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  // transform: rotate(-90deg);
+  path {
+    stroke: #000;
+  }
+}
+
+.footer__telegram,
+.footer__element {
+  display: none;
+}
+
+@media (max-width: @screen-md) {
+  .footer__bot,
+  .footer__reserve,
+  .footer__support {
+    display: none;
+  }
+
+  .footer__telegram,
+  .footer__element,
+  .footer__buttonWithIcon {
+    display: inline-flex;
+  }
+
+  .footer__buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
